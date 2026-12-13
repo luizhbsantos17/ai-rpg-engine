@@ -11,7 +11,7 @@ from app.providers.ollama import OllamaProvider
 
 def build_provider(settings: Settings) -> AIProvider:
     if settings.ai_provider == "ollama":
-        return OllamaProvider(settings.ollama_base_url)
+        return OllamaProvider(settings.ollama_base_url, think=settings.ollama_think)
     if settings.ai_provider == "openai_compat":
         from app.providers.openai_compat import OpenAICompatProvider
 

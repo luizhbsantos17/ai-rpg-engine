@@ -47,6 +47,10 @@ valida, processa e persiste tudo. A especificação completa está em `docs/SPEC
 - Implementar etapa por etapa (Parte 23 da SPEC). Cada etapa termina executável e testada.
 
 ## Comandos (atualizar quando forem criados)
+**Linux (Arch, desde 2026-12-13; projeto em `~/Projetos/ai-rpg-engine`)**: `./instalar.sh`, `./iniciar.sh`;
+testes `cd backend && .venv/bin/python -m pytest`; teste real `cd backend && .venv/bin/python scripts/real_turn_check.py ollama gemma4:12b`.
+Ollama é serviço do sistema (`systemctl status ollama`), com Vulkan; modelo `gemma4:12b`.
+
 Ambiente do dono: Windows 11, PowerShell. O ambiente virtual fica em `backend/.venv`
 (criado com `py -3.13 -m venv .venv`); usar o Python dele diretamente, sem "ativar".
 - Backend, instalar dependências: `cd backend; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"`

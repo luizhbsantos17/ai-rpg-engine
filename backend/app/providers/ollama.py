@@ -39,8 +39,11 @@ class OllamaProvider(AIProvider):
     content_note = ("Com IA local (Ollama), o que o modelo aceita em temas adultos depende do modelo instalado "
                     "e da licença dele; alguns recusam ou suavizam.")
 
-    def __init__(self, base_url: str, transport: httpx.BaseTransport | None = None):
+    def __init__(self, base_url: str, transport: httpx.BaseTransport | None = None, think: bool = False):
         self.base_url = base_url.rstrip("/")
+        # Modelos que "pensam" antes de responder (ex.: gemma4) ficam bem mais lentos com isso ligado.
+        # Desligado por padrão: no jogo a narração precisa sair rápido (OLLAMA_THINK no .env).
+        self.think = think
         self._transport = transport  # usado pelos testes para simular o servidor
 
     def _client(self, timeout_seconds: float) -> httpx.Client:
@@ -48,7 +51,7 @@ class OllamaProvider(AIProvider):
         return httpx.Client(base_url=self.base_url, timeout=timeout, transport=self._transport)
 
     @staticmethod
-    def _payload(messages: Sequence[ChatMessage], options: GenerationOptions) -> dict[str, Any]:
+    def _payload(messages: Sequence[ChatMessage], options: GenerationOptions, think: bool = False) -> dict[str, Any]:
         model_options: dict[str, Any] = {}
         if options.temperature is not None:
             model_options["temperature"] = options.temperature
@@ -60,6 +63,7 @@ class OllamaProvider(AIProvider):
             "model": options.model,
             "messages": [m.to_dict() for m in messages],
             "stream": True,
+            "think": think,  # modelos sem "pensamento" ignoram o false
         }
         if model_options:
             payload["options"] = model_options
@@ -72,7 +76,7 @@ class OllamaProvider(AIProvider):
         parts: list[str] = []
         try:
             with self._client(options.timeout_seconds) as client:
-                with client.stream("POST", "/api/chat", json=self._payload(messages, options)) as response:
+                with client.stream("POST", "/api/chat", json=self._payload(messages, options, self.think)) as response:
                     if response.status_code != 200:
                         response.read()
                         raise self._http_error(response, options.model)

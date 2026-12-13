@@ -1,13 +1,13 @@
 # PROJECT_STATUS
 
-Última atualização: 2026-11-04 (pedidos do dono depois de testar: outra versão, IA gratuita, ficha, disco C:).
+Última atualização: 2026-12-13 (Linux + Gemma 4 12B local na placa de vídeo).
 
 Repositório: https://github.com/luizhbsantos17/ai-rpg-engine (privado; branch `main`).
 
 ## Resumo
 | Etapa | Status |
 |---|---|
-| 0 — Planejamento e arquitetura | concluída (decisões D-001 a D-057) |
+| 0 — Planejamento e arquitetura | concluída (decisões D-001 a D-058) |
 | 1 — Fundação | **concluída** e verificada com Ollama real |
 | 2 — Motor de RPG | **concluída** e verificada com Ollama real |
 | 3 — Narrativa e mundo | **concluída** (teste de campanha simulada com reinício) |
@@ -17,6 +17,14 @@ Repositório: https://github.com/luizhbsantos17/ai-rpg-engine (privado; branch `
 | 7 — Qualidade e expansão | **concluída** (Dockerfile escrito, não testado: sem Docker nesta máquina) |
 
 ## Última tarefa concluída
+**Linux + Gemma 4 12B local** (2026-12-13, D-058). O dono agora usa Arch Linux com RX 9060 XT 16 GB.
+Ollama do pacman (`ollama-vulkan`), modelo `gemma4:12b` 100% na placa. `.env` do dono: `AI_PROVIDER=ollama`,
+`AI_MODEL=gemma4:12b`, `OLLAMA_THINK=false` (chaves gratuitas continuam lá; cópia do `.env` anterior em
+`.tmp/env-antes-do-gemma.bak`). Novos `instalar.sh`/`iniciar.sh`. Testes: backend 373 ok, frontend 48 ok;
+`real_turn_check.py ollama gemma4:12b`: 1ª jogada 99 s (ficha com 8 atributos, 2 habilidades, 3 itens,
+cajado equipado), outra versão 12 s (texto diferente), 2ª jogada 13 s.
+
+## Tarefa anterior
 **IA gratuita testada de verdade com as chaves do dono** (2026-11-04). `.env` agora com `AI_PROVIDER=groq`
 (mudei de `gemini` para `groq` por ser o que funcionou melhor; as 3 chaves continuam lá).
 - Groq (`gpt-oss-120b`): jogo completo ok — ficha com Vida, Mana, Nível, Experiência e mais; habilidades;

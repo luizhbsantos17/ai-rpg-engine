@@ -41,6 +41,7 @@ class Settings:
     data_dir: Path
     database_url: str
     ollama_base_url: str
+    ollama_think: bool  # deixa modelos como o gemma4 "pensarem" antes de responder (mais lento)
     openai_compat_base_url: str | None
     openai_compat_paid: bool  # o servidor no formato OpenAI cobra? (padrão: sim, por segurança)
     ai_provider: str
@@ -139,6 +140,7 @@ def load_settings(
         data_dir=data_dir,
         database_url=database_url,
         ollama_base_url=get("OLLAMA_BASE_URL", "http://localhost:11434"),
+        ollama_think=_parse_bool("OLLAMA_THINK", get("OLLAMA_THINK", "false")),
         openai_compat_base_url=get("OPENAI_COMPAT_BASE_URL"),
         openai_compat_paid=openai_compat_paid,
         ai_provider=ai_provider,
