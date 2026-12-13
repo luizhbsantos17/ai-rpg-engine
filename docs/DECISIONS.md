@@ -341,3 +341,13 @@ Formato: contexto → decisão → alternativas → motivo. Decisões novas vão
   do npm (`.cache/npm`) ficam na pasta do projeto; pip do ambiente virtual sem cache. `.tmp/` e `.cache/` no
   `.gitignore`.
 - Motivo: o disco C: do dono estava com menos de 1 GB livre; o pytest deixava ~270 MB por execução no C:.
+
+### D-058 — Linux + Gemma 4 12B local, sem "pensamento"
+- Decisão: o dono passou a usar Arch Linux com RX 9060 XT 16 GB. IA local padrão do `.env` dele:
+  `AI_PROVIDER=ollama`, `AI_MODEL=gemma4:12b` (~8 GB, Q4_K_M), Ollama do pacman com `ollama-vulkan`.
+  O adaptador do Ollama manda `"think": false` por padrão (`OLLAMA_THINK=true` liga).
+- Motivo: Vulkan ocupa ~120 MB contra vários GB do ROCm, com velocidade parecida para texto, e o disco é
+  apertado. Com o pensamento ligado, a primeira resposta do gemma4 levou ~90 s; sem ele, ~2 s para um
+  parágrafo (~56 tokens/s). Modelos sem pensamento ignoram o `false`.
+- Iniciadores Linux (`instalar.sh`, `iniciar.sh`): o Ollama roda como serviço do sistema (systemd), então o
+  `iniciar.sh` só confere se ele responde; backend e frontend sobem no mesmo terminal e fecham juntos no Ctrl+C.

@@ -59,6 +59,7 @@ def test_request_format():
         "model": "modelo-x",
         "messages": [{"role": "system", "content": "Você narra."}, {"role": "user", "content": "Abro a porta."}],
         "stream": True,
+        "think": False,
         "options": {"temperature": 0.7, "num_predict": 200, "num_ctx": 4096},
     }
 
@@ -129,3 +130,20 @@ def test_list_models():
 def test_options_are_omitted_when_not_set():
     payload = OllamaProvider._payload(MESSAGES, GenerationOptions(model="m"))
     assert "options" not in payload
+
+
+def test_thinking_is_off_by_default():
+    payload = OllamaProvider._payload(MESSAGES, GenerationOptions(model="m"))
+    assert payload["think"] is False
+
+
+def test_thinking_can_be_turned_on():
+    seen = {}
+
+    def handler(request):
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, text=ndjson({"message": {"content": "ok"}, "done": True}))
+
+    provider = OllamaProvider("http://ollama.test:11434/", transport=httpx.MockTransport(handler), think=True)
+    provider.complete(MESSAGES, OPTIONS)
+    assert seen["think"] is True

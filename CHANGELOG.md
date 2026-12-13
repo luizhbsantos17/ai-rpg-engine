@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [0.10.0] — Linux e Gemma 4 na placa de vídeo
+- O projeto agora roda no **Linux** (Arch do dono): `./instalar.sh` e `./iniciar.sh` fazem o papel dos `.cmd`.
+- IA local recomendada: **`gemma4:12b`** no Ollama com Vulkan (RX 9060 XT 16 GB, 100% na placa).
+- Nova opção `OLLAMA_THINK` (padrão `false`): desliga o "pensamento" de modelos como o gemma4, que deixava
+  cada resposta bem mais lenta. Medido no PC do dono: 1ª jogada 99 s (inclui carregar o modelo e criar a
+  ficha), "outra versão" 12 s, jogada seguinte 13 s.
+
 ## [0.9.0] — Pedidos do dono depois de testar
 - **Outra versão da narração** (botão "↻ Outra versão"): reescreve o texto da última jogada sem refazer dados
   nem operações; se falhar, a anterior fica.

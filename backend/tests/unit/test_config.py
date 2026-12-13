@@ -15,6 +15,7 @@ def test_defaults_work_without_env_file():
     assert s.data_dir == (PROJECT_ROOT / "data").resolve()
     assert s.database_url == "sqlite:///" + (PROJECT_ROOT / "data" / "rpg.db").resolve().as_posix()
     assert s.ollama_base_url == "http://localhost:11434"
+    assert s.ollama_think is False
     assert s.ai_spend_limit_per_session == Decimal("0")
     assert s.image_provider == "none"
     assert s.anthropic_api_key is None

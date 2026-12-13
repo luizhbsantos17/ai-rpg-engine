@@ -54,6 +54,18 @@ Ele cria o ambiente do backend (`backend\.venv`), instala as bibliotecas do fron
    http://127.0.0.1:5173. **Não feche as janelas pretas enquanto joga.**
 3. Para encerrar: feche o navegador e as janelas pretas. Tudo já fica salvo a cada jogada.
 
+## No Linux (Arch)
+Uma vez: instale o Ollama e o modelo, depois o projeto.
+```bash
+sudo pacman -S ollama ollama-vulkan && sudo systemctl enable --now ollama
+ollama pull gemma4:12b
+./instalar.sh
+```
+No `.env`: `AI_PROVIDER=ollama` e `AI_MODEL=gemma4:12b`.
+
+Para jogar, na pasta do projeto: `./iniciar.sh`. O navegador abre em http://127.0.0.1:5173.
+Deixe o terminal aberto enquanto joga; para encerrar, aperte **Ctrl+C** nele.
+
 ## Configuração (`.env`)
 O arquivo `.env` fica na raiz do projeto e **nunca vai para o Git** (pode ter senhas e chaves).
 O modelo comentado é o [`.env.example`](.env.example). Os mais usados:
@@ -62,7 +74,8 @@ O modelo comentado é o [`.env.example`](.env.example). Os mais usados:
 |---|---|---|
 | `AI_PROVIDER` | `ollama` (local), `gemini`, `groq`, `openrouter` (internet, grátis; precisam da chave) | ollama |
 | `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | chave do serviço gratuito escolhido | — |
-| `AI_MODEL` | modelo (ex.: `qwen2.5:1.5b`); vazio = escolha automática | vazio |
+| `AI_MODEL` | modelo (ex.: `gemma4:12b`); vazio = escolha automática | vazio |
+| `OLLAMA_THINK` | deixa modelos como o gemma4 "pensarem" antes (bem mais lento) | false |
 | `AI_TEMPERATURE` | criatividade (0 a 2) | 0.8 |
 | `AI_MAX_OUTPUT_TOKENS` | tamanho máximo de cada narração | 1024 |
 | `AI_CONTEXT_WINDOW` | quanto histórico o modelo considera (mais = mais RAM) | 8192 |
